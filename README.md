@@ -1,6 +1,6 @@
 # Timo Assistant: downloads
 
-An assistant for Windows, Mac and Linux that you talk or type to. It sees your screen, then does things for you, shows you how, or answers your question, using the AI you choose.
+An assistant for Windows, Mac and Linux that you talk or type to. It sees your screen, then does things for you, shows you how, or answers your question, using the AI you choose. It can also work on several jobs at once while you keep talking.
 
 No sign-in is needed. The same command installs Timo the first time and updates it later. Your key and settings are kept.
 
