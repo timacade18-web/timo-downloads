@@ -1,0 +1,29 @@
+name: Check the newest installers
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          foreach ($i in 1..2) {
+            irm https://github.com/${{ github.repository }}/releases/latest/download/install.ps1 | iex
+            Start-Sleep 5
+            if (-not (Get-Process 'Timo Assistant' -ErrorAction SilentlyContinue)) { throw 'Timo did not open' }
+          }
+      - if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          set -o pipefail
+          for i in 1 2; do curl -fsSL https://github.com/${{ github.repository }}/releases/latest/download/install.sh | sh; done
+      - if: runner.os == 'macOS'
+        run: sleep 4; pgrep -f 'Timo Assistant.app/Contents/MacOS' && echo 'Timo is open'
